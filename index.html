@@ -309,7 +309,7 @@ html.big .task .title,html.big .ttext{font-size:17px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);bottom:calc(78px + var(--navlift,0px) + var(--navpad,0px) + env(safe-area-inset-bottom,0px));z-index:80;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
 .toast button{border:0;background:none;color:var(--tape);font-weight:700;padding:0}
 .catpic{display:block;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;background:#fff}
-.cimg{display:block;width:100%;aspect-ratio:3/2;background-repeat:no-repeat;background-color:#fff}
+.cimg{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background-color:#fff}
 .cthumb{display:flex;align-items:center;background:#fff;overflow:hidden}
 .cpic{display:flex;align-items:center;background:#fff}
 .vpic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
@@ -1476,7 +1476,7 @@ function catBg(c) {
   const x = SH.cols > 1 ? (cell % SH.cols) * 100 / (SH.cols - 1) : 0, y = SH.rows > 1 ? Math.floor(cell / SH.cols) * 100 / (SH.rows - 1) : 0;
   return `background-image:url(cat/s${String(s).padStart(3, "0")}.jpg);background-size:${SH.cols * 100}% ${SH.rows * 100}%;background-position:${x}% ${y}%`;
 }
-const catPic = c => `<i class="cimg" style="${catBg(c)}"></i>`;
+const catPic = c => `<img class="cimg" src="cat/c/${parseInt(c.img, 10)}.jpg" alt="" loading="lazy" decoding="async">`;
 function brandKey(b) {
   const k = ns(fold(b));
   return ({vv: "volksvagen", merkedesbenz: "merkedes", alfa: "alfaromeo", blotnikirolnikze: "blotniki"})[k] || k;
@@ -3291,7 +3291,7 @@ function catBg(c) {
   const x = SH.cols > 1 ? (cell % SH.cols) * 100 / (SH.cols - 1) : 0, y = SH.rows > 1 ? Math.floor(cell / SH.cols) * 100 / (SH.rows - 1) : 0;
   return `background-image:url(cat/s${String(s).padStart(3, "0")}.jpg);background-size:${SH.cols * 100}% ${SH.rows * 100}%;background-position:${x}% ${y}%`;
 }
-const catPic = c => `<i class="cimg" style="${catBg(c)}"></i>`;
+const catPic = c => `<img class="cimg" src="cat/c/${parseInt(c.img, 10)}.jpg" alt="" loading="lazy" decoding="async">`;
 function brandKey(b) {
   const k = ns(fold(b));
   return ({vv: "volksvagen", merkedesbenz: "merkedes", alfa: "alfaromeo", blotnikirolnikze: "blotniki"})[k] || k;
