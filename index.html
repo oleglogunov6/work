@@ -2328,7 +2328,9 @@ function guessLift() {
   return T[h] ?? (h >= 800 ? 50 : 20);
 }
 function applyLift() {
-  const g = guessLift();
+  /* OFFLINE: справжня програма на телефоні, без рамки Claude: автопідйом не потрібен */
+  ioLift = 0; offNow = null; seenLow = 0;
+  const g = 0;
   // offNow: this frame's top as touches report it. On iPhone home-screen apps that is counted from below the
   // status bar (g tall), so the screen ends at (screen.height - g - offNow) inside this frame.
   let auto = g && offNow != null ? Math.max(0, Math.round(innerHeight + offNow + g - screen.height)) : Math.max(ioLift, g);
@@ -4141,7 +4143,9 @@ function guessLift() {
   return T[h] ?? (h >= 800 ? 50 : 20);
 }
 function applyLift() {
-  const g = guessLift();
+  /* OFFLINE: справжня програма на телефоні, без рамки Claude: автопідйом не потрібен */
+  ioLift = 0; offNow = null; seenLow = 0;
+  const g = 0;
   // offNow: this frame's top as touches report it. On iPhone home-screen apps that is counted from below the
   // status bar (g tall), so the screen ends at (screen.height - g - offNow) inside this frame.
   let auto = g && offNow != null ? Math.max(0, Math.round(innerHeight + offNow + g - screen.height)) : Math.max(ioLift, g);
