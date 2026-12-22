@@ -347,6 +347,8 @@ a.ghost{text-decoration:none;color:var(--ink);display:inline-block}
 .picker input{font-size:16px;color:var(--ink);padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);width:100%}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1d4ed8">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -355,6 +357,7 @@ a.ghost{text-decoration:none;color:var(--ink);display:inline-block}
 <script>
 /* OFFLINE: дані з data/db.js + твої зміни на цьому телефоні (localStorage) */
 (function(){
+  try { if (!localStorage.getItem("offNav1")) { localStorage.removeItem("navAdj"); localStorage.setItem("offNav1", "1"); } } catch (e) {}
   const K = c => "offline_" + c;
   const over = c => { try { return JSON.parse(localStorage.getItem(K(c))) || {}; } catch (e) { return {}; } };
   const save = (c, o) => { try { localStorage.setItem(K(c), JSON.stringify(o)); } catch (e) {} };
